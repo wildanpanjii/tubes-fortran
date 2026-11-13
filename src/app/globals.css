@@ -352,6 +352,10 @@ html.anim [data-hero-jendela] { visibility: hidden; }
   width: 10px; height: 10px; border-radius: 4px; background: var(--biru-500);
 }
 
+/* Keterbatasan data */
+.keterbatasan-daftar { margin: 28px 0 0; padding-left: 1.4em; display: grid; gap: 14px; color: var(--teks-2); max-width: 75ch; }
+.keterbatasan-daftar li::marker { color: var(--primer); font-weight: 700; }
+
 /* Paper: tinggi ikut layar, tetap terbaca di HP landscape. */
 .paper-jendela { margin-top: clamp(28px, 4vw, 44px); transform-origin: 50% 0; }
 .paper-isi { height: clamp(420px, 78svh, 920px); background: var(--biru-100); }

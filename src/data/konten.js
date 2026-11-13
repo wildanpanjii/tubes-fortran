@@ -28,8 +28,8 @@ export const hasil = {
     { src: '/placeholder.svg', alt: '[Ganti] Deskripsi grafik 3', caption: '[Placeholder] Caption grafik 3.' },
   ],
   insight: ['[Placeholder] Insight 1.', '[Placeholder] Insight 2.', '[Placeholder] Insight 3.'],
-  // P2: isi URL dashboard Streamlit kalau sudah di-deploy; kosong = tombol tidak tampil.
-  linkDashboard: '',
+  // URL dashboard Streamlit (dibuka di tab baru); kosong = tombol tidak tampil.
+  linkDashboard: 'https://dashboard-tren-penyebaran-berita-hoaks-di-indonesia.streamlit.app/',
 }
 
 // Nama file final: NID_NAMA_NO KELOMPOK_TUBES.pdf, taruh di public/paper/.
@@ -49,6 +49,17 @@ export const dokumentasi = [
   { src: '/placeholder.svg', alt: '[Ganti] Foto kerja tim', caption: '[Placeholder] Foto kerja tim' },
   { src: '/placeholder.svg', alt: '[Ganti] Proses pembersihan data', caption: '[Placeholder] Proses pembersihan data' },
 ]
+
+// Wajib tampil (CLAUDE.md). Isi dari catatan Nadya; tim tetap boleh mengedit kalimatnya.
+export const keterbatasan = {
+  judul: 'Keterbatasan data',
+  intro: 'Hal yang perlu diingat saat membaca hasil analisis dan dashboard.',
+  poin: [
+    'Tanggal pada semua artikel hoaks kosong. Karena itu grafik tren waktu hanya mewakili berita valid, bukan tren penyebaran hoaks.',
+    'Semua artikel hoaks berasal dari satu situs (TurnBackHoax), sedangkan berita valid diambil dari situs lain. Perbedaan kata antara keduanya bisa sebagian dipengaruhi gaya penulisan tiap sumber.',
+    'Teks berita valid kemungkinan terpotong di sekitar 100 kata, jadi panjang teks hoaks dan berita valid tidak dibandingkan.',
+  ],
+}
 
 export const tim = [
   { nama: '[Nama]', divisi: 'Ketua Kelompok' },

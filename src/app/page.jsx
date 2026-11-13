@@ -4,6 +4,7 @@ import Tentang from '@/components/Tentang'
 import Hasil from '@/components/Hasil'
 import Paper from '@/components/Paper'
 import Dokumentasi from '@/components/Dokumentasi'
+import Keterbatasan from '@/components/Keterbatasan'
 import Tim from '@/components/Tim'
 import Footer from '@/components/Footer'
 import Animasi from '@/components/Animasi'
@@ -20,6 +21,7 @@ export default function Home() {
         <Hasil />
         <Paper />
         <Dokumentasi />
+        <Keterbatasan />
         <Tim />
       </main>
       <Footer />

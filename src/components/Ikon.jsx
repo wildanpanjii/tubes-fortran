@@ -27,24 +27,26 @@ export default function Ikon({ nama, ukuran = 20 }) {
   )
 }
 
-/** Logo: tiga batang dengan tiga warna pilar (Hasil, Paper, Dokumentasi). */
-export function Logo({ ukuran = 28 }) {
+/** Logo: tiga batang bergradasi biru (Blue 300, 500, Primary). */
+export function Logo({ ukuran = 30 }) {
   return (
     <svg width={ukuran} height={ukuran} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <rect width="28" height="28" rx="7" fill="var(--tinta)" />
-      <rect x="7" y="13" width="3.5" height="8" rx="1.75" fill="var(--biru-terang)" />
-      <rect x="12.25" y="7" width="3.5" height="14" rx="1.75" fill="var(--magenta-terang)" />
-      <rect x="17.5" y="10" width="3.5" height="11" rx="1.75" fill="var(--koral)" />
+      <rect width="28" height="28" rx="9" fill="var(--biru-100)" />
+      <rect x="7" y="13" width="3.5" height="8" rx="1.75" fill="var(--biru-400)" />
+      <rect x="12.25" y="7" width="3.5" height="14" rx="1.75" fill="var(--biru-500)" />
+      <rect x="17.5" y="10" width="3.5" height="11" rx="1.75" fill="var(--primer)" />
     </svg>
   )
 }
 
-/** Lencana ikon berwarna penanda pilar, dipakai di hero dan kepala section. */
+const ukuranIkon = { kecil: 16, sedang: 22, besar: 28 }
+
+/** Ubin ikon berwarna penanda pilar (seperti swatch palet), dipakai di hero dan kepala section. */
 export function Lencana({ pilar, ukuran = 'kecil' }) {
   const ikon = { hasil: 'grafik', paper: 'paper', dokumentasi: 'dokumentasi' }[pilar]
   return (
     <span className={`lencana lencana-${pilar} lencana-${ukuran}`}>
-      <Ikon nama={ikon} ukuran={ukuran === 'besar' ? 28 : 16} />
+      <Ikon nama={ikon} ukuran={ukuranIkon[ukuran]} />
     </span>
   )
 }

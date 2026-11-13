@@ -55,7 +55,8 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <div className="container nav-inner">
+      <div className="container">
+      <div className="nav-inner">
         <a className="brand" href="#home">
           <Logo />
           <span>{proyek.nama}</span>
@@ -87,8 +88,9 @@ export default function Navbar() {
           ))}
           <a className="btn btn-utama nav-cta" href="#paper" onClick={() => setBuka(false)}>Baca Mini Paper</a>
         </nav>
+        <span className="progres" aria-hidden="true"><span ref={progres} /></span>
       </div>
-      <span className="progres" aria-hidden="true"><span ref={progres} /></span>
+      </div>
     </header>
   )
 }

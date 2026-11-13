@@ -111,6 +111,7 @@ export default function Animasi() {
               return tw
             },
           })
+          t.from(kepala.querySelector('.aksen-garis'), { scaleX: 0, duration: 0.7 }, 0.45)
           const intro = kepala.querySelector('.kepala-intro')
           if (intro) t.from(intro, { autoAlpha: 0, y: 16, duration: 0.6 }, 0.5)
         })
@@ -140,9 +141,9 @@ export default function Animasi() {
         gsap.utils.toArray('.grafik-grid .jendela').forEach((j, i) => {
           gsap.fromTo(
             j,
-            { clipPath: 'inset(12% 6% 40% 6% round 14px)', autoAlpha: 0, y: 60 },
+            { clipPath: 'inset(12% 6% 40% 6% round 28px)', autoAlpha: 0, y: 60 },
             {
-              clipPath: 'inset(0% 0% 0% 0% round 14px)',
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
               autoAlpha: 1,
               y: 0,
               duration: 1.1,

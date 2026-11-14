@@ -39,7 +39,7 @@ export function Logo({ ukuran = 30 }) {
   )
 }
 
-const ukuranIkon = { kecil: 16, sedang: 22, besar: 28 }
+const ukuranIkon = { kecil: 16, besar: 28 }
 
 /** Ubin ikon berwarna penanda pilar (seperti swatch palet), dipakai di hero dan kepala section. */
 export function Lencana({ pilar, ukuran = 'kecil' }) {

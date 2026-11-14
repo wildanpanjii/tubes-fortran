@@ -1,14 +1,7 @@
 import { proyek, hasil } from '@/data/konten'
 import { aset } from '@/aset'
-import { Lencana } from './Ikon'
 
-const pilar = [
-  { id: 'hasil', href: '#hasil', label: 'Hasil Analisis' },
-  { id: 'paper', href: '#paper', label: 'Mini Paper' },
-  { id: 'dokumentasi', href: '#dokumentasi', label: 'Dokumentasi' },
-]
-
-/** Home: judul, deskripsi, dua tombol aksi (F-01), jendela berisi grafik pertama.
+/** Home: judul, deskripsi, jendela berisi grafik pertama. Tombol aksi dihapus (sudah ada di navbar).
     data-hero* dipakai Animasi.jsx untuk urutan pembuka. */
 export default function Hero() {
   const grafik = hasil.grafik[0]
@@ -21,20 +14,6 @@ export default function Hero() {
           <h1 id="judul-proyek" data-hero-judul>{proyek.judul}</h1>
           <span className="aksen-garis" aria-hidden="true" data-hero />
           <p className="lead" data-hero>{proyek.deskripsi}</p>
-          <div className="actions" data-hero>
-            <a className="btn btn-utama" href="#paper">Baca Mini Paper</a>
-            <a className="btn btn-kedua" href="#hasil">Lihat Hasil Analisis</a>
-          </div>
-          <ul className="pilar" data-hero-pilar>
-            {pilar.map((p) => (
-              <li key={p.id} data-hero>
-                <a href={p.href}>
-                  <Lencana pilar={p.id} ukuran="sedang" />
-                  <span>{p.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="hero-wadah" data-hero-jendela-wadah>

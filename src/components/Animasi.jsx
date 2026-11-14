@@ -41,7 +41,6 @@ export default function Animasi() {
           },
         })
         tl.fromTo('[data-hero]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.35)
-          .fromTo('[data-hero-pilar] .lencana', { scale: 0, rotate: -45 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2.2)', stagger: 0.1 }, 0.8)
           .fromTo(
             '[data-hero-jendela]',
             { autoAlpha: 0, y: 80, rotateX: 22, rotateY: -14, scale: 0.92 },

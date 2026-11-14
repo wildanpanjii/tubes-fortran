@@ -86,7 +86,6 @@ export default function Navbar() {
               {m.label}
             </a>
           ))}
-          <a className="btn btn-utama nav-cta" href="#paper" onClick={() => setBuka(false)}>Baca Mini Paper</a>
         </nav>
         <span className="progres" aria-hidden="true"><span ref={progres} /></span>
       </div>

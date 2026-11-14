@@ -90,7 +90,7 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 .btn-kedua { background: var(--kartu); color: var(--tinta); border: 1px solid var(--biru-200); }
 .btn-kedua:hover { background: var(--biru-100); border-color: var(--biru-300); }
 @media (max-width: 419px) {
-  .hero .actions .btn, .actions-tengah .btn { flex: 1 1 100%; }
+  .actions-tengah .btn { flex: 1 1 100%; }
 }
 
 /* Navbar: pil putih mengambang di atas halaman */
@@ -126,7 +126,6 @@ html.anim [data-hero-jendela] { visibility: hidden; }
   border-radius: 12px; background: var(--biru-100); pointer-events: none;
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1), opacity .2s;
 }
-.nav-cta { margin-left: 10px; min-height: 44px; padding: 10px 16px; }
 .nav-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; padding: 11px; cursor: pointer; border-radius: 12px; }
 .nav-toggle span { display: block; width: 22px; height: 2px; margin: 4px 0; background: var(--tinta); border-radius: 2px; transition: transform .3s ease, opacity .2s; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -157,7 +156,6 @@ html.anim [data-hero-jendela] { visibility: hidden; }
   .nav-menu a:not(.btn) { padding: 12px 14px; }
   .nav-menu a[aria-current] { background: var(--biru-100); }
   .nav-penanda { display: none; }
-  .nav-cta { margin: 6px 0 0; }
 }
 
 /* Hero: gradasi biru muda, sorot kursor memunculkan grid, ombak di dasar. */
@@ -204,32 +202,16 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 .hero .aksen-garis { margin-top: 24px; }
 .lead { margin-top: 20px; font-size: clamp(1rem, .9rem + .4vw, 1.1875rem); color: var(--teks-2); max-width: 46ch; }
 
-/* Tiga pilar sebagai ubin swatch: kotak bergradasi biru, label di bawah. */
-.pilar { list-style: none; margin: clamp(28px, 4.5svh, 44px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 20px; }
-.pilar a {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  min-width: 88px; color: var(--tinta); font-size: .8125rem; font-weight: 700; text-decoration: none;
-}
-.pilar a:hover span:last-child { color: var(--primer); }
-/* Efek sorot di ikon dalam, bukan di .lencana, supaya tidak bentrok dengan transform dari GSAP. */
-.pilar .lencana svg { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
-.pilar a:hover .lencana svg { transform: rotate(-12deg) scale(1.15); }
-
 .hero-wadah { perspective: 1400px; }
 
 /* Laptop pendek (1366x768, 1280x800, 1536x864): hero harus muat satu layar termasuk ombak.
-   Judul dua baris, ubin pilar ringkas (ikon di samping label), jarak ikut tinggi layar. */
+   Judul dua baris, jarak ikut tinggi layar. */
 @media (min-width: 960px) and (max-height: 900px) {
   .hero { padding-top: calc(var(--tinggi-nav) + var(--jarak-nav) + clamp(16px, 4svh, 40px)); padding-bottom: clamp(88px, 13svh, 130px); }
   .hero h1 { font-size: clamp(2.5rem, min(4.6vw, 8svh), 4rem); max-width: 16ch; }
   .hero-label { margin-bottom: 14px; }
   .hero .aksen-garis { margin-top: 18px; }
   .lead { margin-top: 16px; }
-  .hero .actions { margin-top: 24px; }
-  .pilar { margin-top: 24px; gap: 8px 24px; }
-  .pilar a { flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
-  .pilar .lencana-sedang { width: 40px; height: 40px; border-radius: 13px; }
-  .pilar .lencana-sedang svg { width: 18px; height: 18px; }
 }
 
 /* Jendela: kartu putih membulat berisi grafik */
@@ -263,7 +245,6 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 /* Ubin pilar (swatch): Blue 200 = Hasil, Blue 300 = Paper, Blue 400 = Dokumentasi; ikon navy (8:1 ke atas). */
 .lencana { display: inline-grid; place-items: center; flex: none; color: var(--tinta); }
 .lencana-kecil { width: 28px; height: 28px; border-radius: 9px; }
-.lencana-sedang { width: 64px; height: 64px; border-radius: 20px; }
 .lencana-besar { width: 72px; height: 72px; border-radius: 24px; }
 .lencana-hasil { background: var(--biru-200); }
 .lencana-paper { background: var(--biru-300); }
@@ -420,7 +401,6 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --tinggi-nav: 56px; --jarak-nav: 8px; --jarak-section: 48px; }
   .hero h1 { font-size: clamp(1.75rem, 4.4vw, 2.5rem); }
-  .lencana-sedang { width: 52px; height: 52px; border-radius: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

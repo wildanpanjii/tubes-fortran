@@ -47,14 +47,8 @@ export default function Animasi() {
             { autoAlpha: 1, y: 0, rotateX: 0, rotateY: 0, scale: 1, duration: 1.4, ease: 'expo.out' },
             0.25,
           )
-
-        // Saat digulir, jendela hero sedikit naik dan merebah (parallax).
-        gsap.to('[data-hero-jendela-wadah]', {
-          yPercent: -8,
-          rotateX: 8,
-          ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-        })
+        // Sengaja tanpa animasi yang terikat scroll pada gambar (zoom, miring, parallax):
+        // grafik harus tetap utuh dan diam supaya mudah dibaca (catatan 14).
 
         /* ---------- Hero: sorot kursor di grid + jendela miring mengikuti kursor ---------- */
         if (halus) {
@@ -136,7 +130,7 @@ export default function Animasi() {
           })
         }
 
-        /* ---------- Hasil: grafik dibuka seperti tirai, gambar zoom pelan ---------- */
+        /* ---------- Hasil: grafik dibuka seperti tirai sekali saat masuk layar ---------- */
         gsap.utils.toArray('.grafik-grid .jendela').forEach((j, i) => {
           gsap.fromTo(
             j,
@@ -151,11 +145,6 @@ export default function Animasi() {
               scrollTrigger: { trigger: j, start: 'top 85%', once: true },
             },
           )
-          gsap.fromTo(j.querySelector('img'), { scale: 1.15 }, {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: j, start: 'top bottom', end: 'bottom 40%', scrub: true },
-          })
         })
         gsap.from('.insight li', {
           x: -24,
@@ -164,14 +153,6 @@ export default function Animasi() {
           stagger: 0.1,
           ease: EASE,
           scrollTrigger: { trigger: '.insight', start: 'top 85%', once: true },
-        })
-
-        /* ---------- Paper: jendela PDF membesar saat masuk layar ---------- */
-        gsap.fromTo('.paper-jendela', { scale: 0.86, y: 40 }, {
-          scale: 1,
-          y: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: '.paper-jendela', start: 'top bottom', end: 'top 25%', scrub: 0.5 },
         })
 
         /* ---------- Dokumentasi: foto berjatuhan acak ke tempatnya ---------- */

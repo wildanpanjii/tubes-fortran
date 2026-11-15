@@ -1,6 +1,6 @@
 # tubes-fortran
 
-Website hasil proyek Visualisasi Tren Hoaks, Kelompok DSIS, FORTRAN 2026.
+Website hasil proyek Visualisasi Tren Penyebaran Berita Hoaks di Indonesia, Kelompok 28, FORTRAN 2026.
 Next.js (App Router, JSX) dengan static export: hasil build berupa HTML statis, tanpa backend dan database.
 
 ## Jalankan lokal

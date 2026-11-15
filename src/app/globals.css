@@ -107,12 +107,12 @@ html.anim [data-hero-jendela] { visibility: hidden; }
   box-shadow: 0 1px 2px rgba(15, 27, 76, .04), 0 12px 32px -16px rgba(29, 78, 216, .25);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--tinta); text-decoration: none; letter-spacing: -0.01em; }
-/* Logo: tiga batang bergoyang seperti equalizer saat disorot. */
-.brand svg rect + rect { transform-box: fill-box; transform-origin: bottom; }
-.brand:hover svg rect:nth-child(2) { animation: batang .9s ease-in-out infinite; }
-.brand:hover svg rect:nth-child(3) { animation: batang .9s ease-in-out .15s infinite; }
-.brand:hover svg rect:nth-child(4) { animation: batang .9s ease-in-out .3s infinite; }
-@keyframes batang { 50% { transform: scaleY(.45); } }
+/* Logo: angka Romawi 28 (XXVIII) di ubin Blue 100, sama tinggi dengan logo lama (30 px). */
+.logo {
+  display: inline-grid; place-items: center; height: 30px; padding: 0 8px;
+  border-radius: 9px; background: var(--biru-100); color: var(--primer);
+  font-size: .75rem; font-weight: 800; letter-spacing: .04em; line-height: 1;
+}
 
 .nav-menu { position: relative; display: flex; align-items: center; gap: 2px; }
 .nav-menu a:not(.btn) {
@@ -196,8 +196,9 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 }
 .hero h1 {
   /* Ikut lebar dan tinggi layar supaya pas di laptop pendek (1366x768) maupun monitor besar. */
-  font-size: clamp(2.25rem, min(5.4vw, 8.5svh), 4.5rem);
-  font-weight: 800; letter-spacing: -0.04em; max-width: 13ch; text-wrap: balance;
+  /* Judul final panjang (sama dengan paper), jadi huruf lebih kecil dan baris lebih lebar dari judul lama. */
+  font-size: clamp(2rem, min(3vw, 5.5svh), 3rem);
+  font-weight: 800; letter-spacing: -0.04em; max-width: 22ch; text-wrap: balance;
 }
 .hero .aksen-garis { margin-top: 24px; }
 .lead { margin-top: 20px; font-size: clamp(1rem, .9rem + .4vw, 1.1875rem); color: var(--teks-2); max-width: 46ch; }
@@ -208,7 +209,7 @@ html.anim [data-hero-jendela] { visibility: hidden; }
    Judul dua baris, jarak ikut tinggi layar. */
 @media (min-width: 960px) and (max-height: 900px) {
   .hero { padding-top: calc(var(--tinggi-nav) + var(--jarak-nav) + clamp(16px, 4svh, 40px)); padding-bottom: clamp(88px, 13svh, 130px); }
-  .hero h1 { font-size: clamp(2.5rem, min(4.6vw, 8svh), 4rem); max-width: 16ch; }
+  .hero h1 { font-size: clamp(2rem, min(3vw, 6svh), 3.25rem); max-width: 22ch; }
   .hero-label { margin-bottom: 14px; }
   .hero .aksen-garis { margin-top: 18px; }
   .lead { margin-top: 16px; }
@@ -311,13 +312,10 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 .grafik-grid { display: grid; gap: clamp(16px, 2.4vw, 28px); }
 @media (min-width: 900px) {
   .grafik-grid { grid-template-columns: 1fr 1fr; }
-  /* Jumlah grafik ganjil: grafik pertama selebar penuh supaya tidak ada yang tersisa sendirian. */
-  .grafik-grid > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-}
-/* Layar lebar dengan tepat 3 grafik: satu baris 3 kolom, grafik pertama tidak dibuat raksasa. */
-@media (min-width: 1500px) {
-  .grafik-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
-  .grafik-grid:has(> :nth-child(3):last-child) > :first-child { grid-column: auto; }
+  /* Grafik pertama (tren, lebar) selalu selebar penuh; grafik terakhir yang tersisa sendirian juga.
+     Dengan 4 grafik: tren penuh, dua grafik batang berdampingan, 15 kata teratas penuh. */
+  .grafik-grid > :first-child,
+  .grafik-grid > :nth-child(even):last-child { grid-column: 1 / -1; }
 }
 .insight {
   margin-top: clamp(28px, 4vw, 44px); padding: clamp(24px, 3vw, 40px);
@@ -338,7 +336,7 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 .keterbatasan-daftar li::marker { color: var(--primer); font-weight: 700; }
 
 /* Paper: tinggi ikut layar, tetap terbaca di HP landscape. */
-.paper-jendela { margin-top: clamp(28px, 4vw, 44px); transform-origin: 50% 0; }
+.paper-jendela { margin-top: clamp(28px, 4vw, 44px); }
 .paper-isi { height: clamp(420px, 78svh, 920px); background: var(--biru-100); }
 .paper-isi iframe { width: 100%; height: 100%; border: 0; display: block; }
 .catatan { margin-top: 14px; text-align: center; font-size: .875rem; color: var(--teks-2); }
@@ -381,7 +379,7 @@ html.anim [data-hero-jendela] { visibility: hidden; }
 }
 .footer-isi { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
 .brand-footer { color: #fff; }
-.brand-footer svg rect:first-child { fill: rgba(255, 255, 255, .1); }
+.brand-footer .logo { background: rgba(255, 255, 255, .1); color: #fff; }
 
 /* Lightbox: gambar terbang dari thumbnail (Dokumentasi.jsx). */
 #lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94svh; overflow: visible; }

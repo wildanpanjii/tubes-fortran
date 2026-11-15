@@ -27,16 +27,9 @@ export default function Ikon({ nama, ukuran = 20 }) {
   )
 }
 
-/** Logo: tiga batang bergradasi biru (Blue 300, 500, Primary). */
-export function Logo({ ukuran = 30 }) {
-  return (
-    <svg width={ukuran} height={ukuran} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <rect width="28" height="28" rx="9" fill="var(--biru-100)" />
-      <rect x="7" y="13" width="3.5" height="8" rx="1.75" fill="var(--biru-400)" />
-      <rect x="12.25" y="7" width="3.5" height="14" rx="1.75" fill="var(--biru-500)" />
-      <rect x="17.5" y="10" width="3.5" height="11" rx="1.75" fill="var(--primer)" />
-    </svg>
-  )
+/** Logo: angka Romawi kelompok (XXVIII = 28). Hiasan saja; nama "Kelompok 28" tertulis di sebelahnya. */
+export function Logo() {
+  return <span className="logo" aria-hidden="true">XXVIII</span>
 }
 
 const ukuranIkon = { kecil: 16, besar: 28 }

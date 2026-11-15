@@ -5,8 +5,8 @@ import './globals.css'
 const huruf = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap' })
 
 export const metadata = {
-  title: 'Tren Hoaks | FORTRAN 2026',
-  description: 'Hasil proyek visualisasi tren hoaks kelompok DSIS, FORTRAN 2026.',
+  title: 'Kelompok 28 | FORTRAN 2026',
+  description: 'Hasil proyek visualisasi tren penyebaran berita hoaks di Indonesia, Kelompok 28, FORTRAN 2026.',
 }
 
 export const viewport = {

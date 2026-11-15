@@ -79,6 +79,15 @@ export default function Dokumentasi() {
             </figure>
           ))}
         </div>
+        {teksDokumentasi.tautan?.length > 0 && (
+          <div className="actions actions-tengah">
+            {teksDokumentasi.tautan.map((t) => (
+              <a key={t.href} className="btn btn-kedua" href={t.href} target="_blank" rel="noopener noreferrer">
+                {t.label} <Ikon nama="keluar" ukuran={16} />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       <dialog
